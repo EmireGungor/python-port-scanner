@@ -84,12 +84,31 @@ python3 port_scanner.py -t 127.0.0.1 -p 8075-8085
 
 ---
 
+## 🧪 Testing
+
+Black-box tests run `port_scanner.py` as a subprocess against temporary fake services on `127.0.0.1` — no external host is ever scanned.
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The tests cover:
+- a closed port reported as **KAPALI**
+- an open port that sends a banner (banner text is printed)
+- an open port that sends nothing (falls back to `Banner Alinamadi`)
+- single-port input without a range (documented limitation, marked as an expected failure)
+
+---
+
 ## 📁 Project Structure
 
 ```text
 python-port-scanner/
-├── port_scanner.py   # Argument parsing, scanning and banner grabbing
-└── README.md         # Project documentation
+├── port_scanner.py            # Argument parsing, scanning and banner grabbing
+├── tests/
+│   └── test_port_scanner.py   # Black-box tests against local fake services
+├── CLAUDE.md                  # Working rules for AI-assisted development
+└── README.md                  # Project documentation
 ```
 
 ---
